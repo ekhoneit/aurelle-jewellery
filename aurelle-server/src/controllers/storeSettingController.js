@@ -1,0 +1,99 @@
+// src/controllers/storeSettingController.js
+const prisma = require('../utils/db');
+const { successResponse, errorResponse } = require('../utils/responseHandler');
+
+const DEFAULT_SETTINGS = {
+  id: 1,
+  siteTitle: 'Aurelle Jewellery',
+  logo: '/logo',
+  footerLogo: '/logo',
+  favicon: '/logo',
+  navbarLogoBg: false,
+  footerLogoBg: false,
+  primaryColor: '#9C712B',
+  secondaryColor: '#2D2216',
+  checkDuplicateOrder: true,
+  duplicateOrderWindowHours: 24,
+  duplicateOrderMessage: "আপনি সম্প্রতি একটি অর্ডার করেছেন। আমাদের টিম সেটি প্রসেস করছে। অর্ডারে কোনো পরিবর্তন করতে চাইলে অনুগ্রহ করে আমাদের সাথে যোগাযোগ করুন।",
+  gtmId: "",
+  pixelId: "",
+  pixelTestEventCode: ""
+};
+
+// Get Store Settings (Public for Storefront and Admin)
+const getStoreSettings = async (req, res) => {
+  try {
+    let settings = await prisma.storeSetting.findUnique({
+      where: { id: 1 }
+    });
+
+    if (!settings) {
+      settings = await prisma.storeSetting.create({
+        data: DEFAULT_SETTINGS
+      });
+    }
+
+    return successResponse(res, 'Store settings fetched successfully', settings);
+  } catch (error) {
+    console.error('Get store settings error:', error);
+    return errorResponse(res, 'Failed to fetch store settings', 500);
+  }
+};
+
+// Update Store Settings (Admin)
+const updateStoreSettings = async (req, res) => {
+  try {
+    const {
+      siteTitle,
+      logo,
+      footerLogo,
+      favicon,
+      navbarLogoBg,
+      footerLogoBg,
+      primaryColor,
+      secondaryColor,
+      checkDuplicateOrder,
+      duplicateOrderWindowHours,
+      duplicateOrderMessage,
+      gtmId,
+      pixelId,
+      pixelTestEventCode
+    } = req.body;
+
+    const dataToUpdate = {};
+    if (gtmId !== undefined) dataToUpdate.gtmId = gtmId?.trim() || "";
+    if (pixelId !== undefined) dataToUpdate.pixelId = pixelId?.trim() || "";
+    if (pixelTestEventCode !== undefined) dataToUpdate.pixelTestEventCode = pixelTestEventCode?.trim() || "";
+    if (siteTitle !== undefined) dataToUpdate.siteTitle = siteTitle.trim() || 'Aurelle Jewellery';
+    if (logo !== undefined) dataToUpdate.logo = logo || null;
+    if (footerLogo !== undefined) dataToUpdate.footerLogo = footerLogo || null;
+    if (favicon !== undefined) dataToUpdate.favicon = favicon || null;
+    if (navbarLogoBg !== undefined) dataToUpdate.navbarLogoBg = Boolean(navbarLogoBg);
+    if (footerLogoBg !== undefined) dataToUpdate.footerLogoBg = Boolean(footerLogoBg);
+    if (primaryColor !== undefined) dataToUpdate.primaryColor = primaryColor || '#9C712B';
+    if (secondaryColor !== undefined) dataToUpdate.secondaryColor = secondaryColor || '#2D2216';
+    if (checkDuplicateOrder !== undefined) dataToUpdate.checkDuplicateOrder = Boolean(checkDuplicateOrder);
+    if (duplicateOrderWindowHours !== undefined) dataToUpdate.duplicateOrderWindowHours = Math.max(1, parseInt(duplicateOrderWindowHours) || 24);
+    if (duplicateOrderMessage !== undefined) dataToUpdate.duplicateOrderMessage = duplicateOrderMessage?.trim() || null;
+
+    const updated = await prisma.storeSetting.upsert({
+      where: { id: 1 },
+      create: {
+        id: 1,
+        ...DEFAULT_SETTINGS,
+        ...dataToUpdate
+      },
+      update: dataToUpdate
+    });
+
+    return successResponse(res, 'Store settings updated successfully', updated);
+  } catch (error) {
+    console.error('Update store settings error:', error);
+    return errorResponse(res, error.message || 'Failed to update store settings', 500);
+  }
+};
+
+module.exports = {
+  getStoreSettings,
+  updateStoreSettings
+};

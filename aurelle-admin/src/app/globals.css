@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F5F7FA;
+  --foreground: #2D2216;
+  
+  /* Brand Color Palette - Aurelle Luxury Gold Theme */
+  --primary: #9C712B;
+  --primary-hover: #7E581E;
+  --primary-light: #FAF7F2;
+  
+  /* Secondary / Deep Forest & Earth */
+  --secondary: #2D2216;
+  --secondary-hover: #1C140C;
+  --secondary-light: #b07a2d;
+  --secound: #2D2216;
+  --secound-hover: #1C140C;
+
+  /* Neutral tones */
+  --light-gray: #F5F7FA;
+  --card-bg: #FFFFFF;
+  --card-border: #E5E9F0;
+  --border-radius: 12px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), var(--font-manrope), sans-serif;
+  --font-inter: var(--font-inter);
+  --font-manrope: var(--font-manrope);
+  --font-hind-siliguri: var(--font-hind-siliguri), 'Hind Siliguri', sans-serif;
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  --color-navy: var(--secondary);
+  --color-navy-hover: var(--secondary-hover);
+  --color-secound: var(--secound);
+  --color-secound-hover: var(--secound-hover);
+  --color-light-gray: var(--light-gray);
+}
+
+.font-hind {
+  font-family: var(--font-hind-siliguri), 'Hind Siliguri', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #F5F7FA;
+    --foreground: #2D2216;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar styling */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Card and container utilities matching design specifications */
+.aurelle-card {
+  background: #FFFFFF;
+  border: 1px solid var(--card-border);
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 10px rgba(16, 45, 80, 0.04);
+}
+
+.aurelle-btn-primary {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+.aurelle-btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.aurelle-btn-navy {
+  background-color: var(--secondary);
+  color: #FFFFFF;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+.aurelle-btn-navy:hover {
+  background-color: var(--secondary-hover);
+}
+
+/* Global Dynamic Color Bridge for Admin: Force solid Tailwind hex classes to follow dynamic CSS theme variables */
+.text-\[\#9C712B\],
+.text-\[\#9C712B\] {
+  color: var(--primary) !important;
+}
+
+.bg-\[\#9C712B\],
+.bg-\[\#9C712B\] {
+  background-color: var(--primary) !important;
+}
+
+.border-\[\#9C712B\],
+.border-\[\#9C712B\] {
+  border-color: var(--primary) !important;
+}
+
+.ring-\[\#9C712B\],
+.ring-\[\#9C712B\] {
+  --tw-ring-color: var(--primary) !important;
+}
+
+.text-\[\#2D2216\],
+.text-\[\#2D2216\] {
+  color: var(--secondary) !important;
+}
+
+.bg-\[\#2D2216\],
+.bg-\[\#2D2216\] {
+  background-color: var(--secondary) !important;
+}
+
+.border-\[\#2D2216\],
+.border-\[\#2D2216\] {
+  border-color: var(--secondary) !important;
+}
