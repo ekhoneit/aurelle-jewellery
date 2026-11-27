@@ -21,6 +21,9 @@
   --card-bg: #FFFFFF;
   --card-border: #E5E9F0;
   --border-radius: 12px;
+  --font-inter: "Inter", sans-serif;
+  --font-manrope: "Manrope", sans-serif;
+  --font-hind-siliguri: "Hind Siliguri", sans-serif;
 }
 
 @theme inline {

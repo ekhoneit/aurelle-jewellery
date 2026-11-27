@@ -18,6 +18,10 @@
   --light-gray: #f5f7fa;
   --card-bg: #ffffff;
   --card-border: #e5e9f0;
+  --font-plus-jakarta: "Plus Jakarta Sans", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-manrope: "Manrope", sans-serif;
+  --font-hind-siliguri: "Hind Siliguri", sans-serif;
 }
 
 @theme inline {

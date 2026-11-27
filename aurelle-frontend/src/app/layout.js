@@ -1,35 +1,5 @@
-import {
-  Inter,
-  Manrope,
-  Hind_Siliguri,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
-
-const hindSiliguri = Hind_Siliguri({
-  variable: "--font-hind-siliguri",
-  subsets: ["bengali", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
 
 import Script from "next/script";
 import PageTracker from "@/components/Analytics/PageTracker";
@@ -41,7 +11,7 @@ import PromotionalPopup from "@/components/Shared/PromotionalPopup";
 import ThemeColorInjector from "@/components/Shared/ThemeColorInjector";
 import ScrollToTop from "@/components/Shared/ScrollToTop";
 
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-NHMQHJNC";
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://aurellejewellery.online";
@@ -192,12 +162,12 @@ export default async function RootLayout({ children }) {
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
       <body
-        className={`${plusJakartaSans.variable} ${inter.variable} ${manrope.variable} ${hindSiliguri.variable} antialiased min-h-screen flex flex-col bg-white text-slate-800`}
+        className="antialiased min-h-screen flex flex-col bg-white text-slate-800"
       >
         <Script
           id="google-tag-manager"
