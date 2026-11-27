@@ -206,6 +206,10 @@ model Product {
   orderBumpDiscount          Decimal?            @default(0.00) @db.Decimal(10, 2)
   orderBumpPrice             Decimal?            @db.Decimal(10, 2)
 
+  // Combo Product components
+  comboItems                 ComboItem[]         @relation("ComboParent")
+  includedInCombos           ComboItem[]         @relation("ComboComponent")
+
   bundleItems       BundleItem[]
   couponProducts    CouponProduct[]
   discountProducts  DiscountProduct[]
@@ -709,6 +713,24 @@ model BundleItem {
   @@index([bundleId, sortOrder])
 }
 
+model ComboItem {
+  id             Int      @id @default(autoincrement())
+  comboProductId Int
+  productId      Int
+  quantity       Int      @default(1)
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  comboProduct Product @relation("ComboParent", fields: [comboProductId], references: [id], onDelete: Cascade)
+  product      Product @relation("ComboComponent", fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([comboProductId, productId])
+  @@index([comboProductId])
+  @@index([productId])
+  @@map("ComboItems")
+}
+
 model Wishlist {
   id         Int      @id @default(autoincrement())
   customerId Int
@@ -773,6 +795,7 @@ model Hero {
   image     String
   link      String
   category  String
+  priority  Int    @default(0)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -786,6 +809,7 @@ model HeroSlider {
   image        String
   link         String?  // Button link e.g. "/product/..."
   categoryLink String?  // Optional browse categories link
+  priority     Int      @default(0)
   productId    Int?
   product      Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
 
@@ -1029,6 +1053,7 @@ model BentoImageCard {
   image     String
   link      String?
   category  String
+  priority  Int     @default(0)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1300,6 +1325,7 @@ model LandingPage {
   highlightsTitle       String?   @default("পণ্যটির আকর্ষণীয় ব্যবহার ও বৈশিষ্ট্য")
   highlights            Json?     // [{ title, image, desc }]
   reviews               Json?     // [{ name, rating, comment, date }]
+  relatedProductIds     Json?     // Array of related product IDs
   insideDhakaDelivery   Decimal?  @default(70.00) @db.Decimal(10, 2)
   outsideDhakaDelivery  Decimal?  @default(130.00) @db.Decimal(10, 2)
   offerPrice            Decimal?  @db.Decimal(10, 2) // Optional campaign special discount price

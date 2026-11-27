@@ -334,43 +334,137 @@ async function main() {
   });
   console.log(`✅ All ${createdPermissionIds.length} permissions assigned to system_admin.`);
 
-  // ---------- MAIN CATEGORY ----------
-  const mainCategory = await prisma.mainCategory.upsert({
+  // ---------- MAIN CATEGORIES ----------
+  const fineMainCat = await prisma.mainCategory.upsert({
     where: { code: "FINE_JEWEL" },
-    update: {},
+    update: {
+      name: "Fine Jewellery",
+      image: "https://res.cloudinary.com/cedieds4/image/upload/v1795807702/aurelle/demo/yspy9d7lvcwxubcchgxt.jpg",
+      description: "Timeless handcrafted gold-plated & pearl jewellery",
+      status: true,
+      priority: 1,
+    },
     create: {
       code: "FINE_JEWEL",
       name: "Fine Jewellery",
-      image: "/aurelle-banner.jpg",
+      image: "https://res.cloudinary.com/cedieds4/image/upload/v1795807702/aurelle/demo/yspy9d7lvcwxubcchgxt.jpg",
       description: "Timeless handcrafted gold-plated & pearl jewellery",
       status: true,
+      priority: 1,
     },
   });
 
-  // ---------- CATEGORY ----------
-  const category = await prisma.category.upsert({
-    where: { code: "NECK" },
-    update: {},
+  const bridalMainCat = await prisma.mainCategory.upsert({
+    where: { code: "BRIDAL_HERITAGE" },
+    update: {
+      name: "Bridal & Heritage",
+      image: "https://res.cloudinary.com/cedieds4/image/upload/v1795807715/aurelle/demo/yrd7a6nsxlrulhzigvgy.jpg",
+      description: "Heirloom Kundan, Polki & freshwater pearl wedding suites",
+      status: true,
+      priority: 2,
+    },
     create: {
+      code: "BRIDAL_HERITAGE",
+      name: "Bridal & Heritage",
+      image: "https://res.cloudinary.com/cedieds4/image/upload/v1795807715/aurelle/demo/yrd7a6nsxlrulhzigvgy.jpg",
+      description: "Heirloom Kundan, Polki & freshwater pearl wedding suites",
+      status: true,
+      priority: 2,
+    },
+  });
+
+  // ---------- CATEGORIES ----------
+  const categorySpecs = [
+    {
       code: "NECK",
       name: "Necklaces",
-      image: "/logo",
-      mainCategoryId: mainCategory.id,
-      status: true,
+      image: "https://res.cloudinary.com/cedieds4/image/upload/v1795807597/aurelle/demo/e8ptq82bipsmzzzmsrcd.jpg",
+      mainCategoryId: fineMainCat.id,
+      priority: 1,
     },
-  });
+    {
+      code: "EAR",
+      name: "Earrings",
+      image: "https://res.cloudinary.com/cedieds4/image/upload/v1795807630/aurelle/demo/e1mtmxnkpebelk3u5ldb.jpg",
+      mainCategoryId: fineMainCat.id,
+      priority: 2,
+    },
+    {
+      code: "RING",
+      name: "Rings",
+      image: "https://res.cloudinary.com/cedieds4/image/upload/v1795807644/aurelle/demo/pr9ingy8amjaylbjjndq.jpg",
+      mainCategoryId: fineMainCat.id,
+      priority: 3,
+    },
+    {
+      code: "BRAC",
+      name: "Bracelets & Anklets",
+      image: "https://res.cloudinary.com/cedieds4/image/upload/v1795807656/aurelle/demo/kibq16ohiahypjnnkv5f.jpg",
+      mainCategoryId: fineMainCat.id,
+      priority: 4,
+    },
+    {
+      code: "BRIDAL",
+      name: "Bridal Sets",
+      image: "https://res.cloudinary.com/cedieds4/image/upload/v1795807673/aurelle/demo/a9a1a5za7j5iyxrkasyk.jpg",
+      mainCategoryId: bridalMainCat.id,
+      priority: 5,
+    },
+  ];
 
-  // ---------- SUBCATEGORY ----------
-  const subCategory = await prisma.subCategory.upsert({
-    where: { code: "GOLD_NECK" },
-    update: {},
-    create: {
-      code: "GOLD_NECK",
-      name: "Gold-Plated Necklaces",
-      categoryId: category.id,
-      status: true,
-    },
-  });
+  const categories = {};
+  for (const cat of categorySpecs) {
+    categories[cat.code] = await prisma.category.upsert({
+      where: { code: cat.code },
+      update: {
+        name: cat.name,
+        image: cat.image,
+        mainCategoryId: cat.mainCategoryId,
+        status: true,
+        priority: cat.priority,
+      },
+      create: {
+        code: cat.code,
+        name: cat.name,
+        image: cat.image,
+        mainCategoryId: cat.mainCategoryId,
+        status: true,
+        priority: cat.priority,
+      },
+    });
+  }
+
+  // ---------- SUBCATEGORIES ----------
+  const subCategorySpecs = [
+    { code: "GOLD_NECK", name: "Gold-Plated Necklaces", categoryId: categories.NECK.id, priority: 1 },
+    { code: "PEARL_CHOKER", name: "Pearl & Choker Necklaces", categoryId: categories.NECK.id, priority: 2 },
+    { code: "GOLD_HOOPS", name: "Gold Hoops & Sculptural", categoryId: categories.EAR.id, priority: 1 },
+    { code: "PEARL_DROPS", name: "Pearl & Crystal Drops", categoryId: categories.EAR.id, priority: 2 },
+    { code: "SOLITAIRE_RINGS", name: "Solitaire & Statement Rings", categoryId: categories.RING.id, priority: 1 },
+    { code: "STACK_RINGS", name: "Stackable Minimalist Rings", categoryId: categories.RING.id, priority: 2 },
+    { code: "BANGLES_ANKLETS", name: "Bangles, Chains & Anklets", categoryId: categories.BRAC.id, priority: 1 },
+    { code: "KUNDAN_POLKI", name: "Kundan & Polki Bridal", categoryId: categories.BRIDAL.id, priority: 1 },
+  ];
+
+  const subCategories = {};
+  for (const sub of subCategorySpecs) {
+    subCategories[sub.code] = await prisma.subCategory.upsert({
+      where: { code: sub.code },
+      update: {
+        name: sub.name,
+        categoryId: sub.categoryId,
+        status: true,
+        priority: sub.priority,
+      },
+      create: {
+        code: sub.code,
+        name: sub.name,
+        categoryId: sub.categoryId,
+        status: true,
+        priority: sub.priority,
+      },
+    });
+  }
 
   // ---------- BRAND ----------
   let brand = await prisma.brand.findFirst({
@@ -427,33 +521,402 @@ async function main() {
     });
   }
 
-  // ---------- PRODUCT ----------
-  const product = await prisma.product.upsert({
-    where: { slug: "aurelle-signature-gold-necklace" },
-    update: {},
-    create: {
+  // ---------- DEMO JEWELLERY PRODUCTS ----------
+  const productSpecs = [
+    {
       slug: "aurelle-signature-gold-necklace",
-      sku: "AUR-001",
-      productName: "Aurelle Signature Gold Necklace",
-      sellingType: "Retail",
-      subCategoryId: subCategory.id,
-      brandId: brand.id,
-      unitId: unit.id,
-      warrantyId: warranty.id,
-      variantAttributesId: variantAttr.id,
+      sku: "AUR-NCK-001",
+      productName: "Aurelle Signature Floral Solitaire Necklace",
+      subCategoryId: subCategories.GOLD_NECK.id,
       price: 1850.0,
-      costPrice: 1100.0,
-      quantity: 25,
-      images: ["/logo"],
+      regularPrice: 2250.0,
+      costPrice: 1050.0,
+      quantity: 32,
+      images: [
+        "https://res.cloudinary.com/cedieds4/image/upload/v1795807597/aurelle/demo/e8ptq82bipsmzzzmsrcd.jpg",
+      ],
       description:
-        "Handcrafted 18K gold-plated floral pendant necklace with lasting shine.",
-      taxType: "VAT",
-      tax: 0,
-      status: true,
-      insideDhakaDeliveryCharge: 80.0,
-      outsideDhakaDeliveryCharge: 150.0,
+        "<p>Handcrafted <strong>18K gold-plated</strong> floral solitaire pendant on an ultra-fine Singapore link chain. Hypoallergenic, tarnish-resistant, and designed for effortless everyday luxury.</p>",
     },
-  });
+    {
+      slug: "aurelle-baroque-pearl-choker",
+      sku: "AUR-NCK-002",
+      productName: "Baroque Freshwater Pearl & Gold Choker",
+      subCategoryId: subCategories.PEARL_CHOKER.id,
+      price: 2450.0,
+      regularPrice: 2950.0,
+      costPrice: 1400.0,
+      quantity: 20,
+      images: [
+        "https://res.cloudinary.com/cedieds4/image/upload/v1795807607/aurelle/demo/o93v77hr2wamwlhrmvve.jpg",
+        "https://res.cloudinary.com/cedieds4/image/upload/v1795807747/aurelle/demo/cntrkt7uehojsvdus6vi.jpg",
+      ],
+      description:
+        "<p>Double-layered choker pairing organic baroque freshwater pearls with a gleaming <strong>24K gold-plated paperclip chain</strong>. Perfect as a standalone statement or layered look.</p>",
+    },
+    {
+      slug: "aurelle-champagne-zircon-pendant",
+      sku: "AUR-NCK-003",
+      productName: "Champagne Emerald-Cut Zircon Pendant",
+      subCategoryId: subCategories.GOLD_NECK.id,
+      price: 1950.0,
+      regularPrice: 2400.0,
+      costPrice: 1120.0,
+      quantity: 28,
+      images: [
+        "https://res.cloudinary.com/cedieds4/image/upload/v1795807619/aurelle/demo/qiameyhkwjmqps9s1lgi.jpg",
+      ],
+      description:
+        "<p>Faceted emerald-cut champagne cubic zirconia suspended from a delicate 18K gold vermeil box chain, delivering refined radiance from morning to gala evening.</p>",
+    },
+    {
+      slug: "aurelle-sculptural-twisted-hoops",
+      sku: "AUR-EAR-001",
+      productName: "Sculptural Twisted 18K Gold Hoops",
+      subCategoryId: subCategories.GOLD_HOOPS.id,
+      price: 1350.0,
+      regularPrice: 1650.0,
+      costPrice: 750.0,
+      quantity: 45,
+      images: [
+        "https://res.cloudinary.com/cedieds4/image/upload/v1795807630/aurelle/demo/e1mtmxnkpebelk3u5ldb.jpg",
+      ],
+      description:
+        "<p>Lightweight hollow-core twisted architectural hoops finished in mirror-polished <strong>18K yellow gold</strong> plating with secure click-top clasps.</p>",
+    },
+    {
+      slug: "aurelle-pearl-crystal-drop-studs",
+      sku: "AUR-EAR-002",
+      productName: "Celeste Pearl & Crystal Drop Studs",
+      subCategoryId: subCategories.PEARL_DROPS.id,
+      price: 1490.0,
+      regularPrice: 1850.0,
+      costPrice: 840.0,
+      quantity: 35,
+      images: [
+        "https://res.cloudinary.com/cedieds4/image/upload/v1795807637/aurelle/demo/qrghtuac56q9mxobi4c1.jpg",
+      ],
+      description:
+        "<p>Lustrous teardrop freshwater pearls crowned by precision-cut marquise champagne crystals. Featherlight for all-day festive and bridal wear.</p>",
+    },
+    {
+      slug: "aurelle-champagne-moissanite-ring",
+      sku: "AUR-RNG-001",
+      productName: "Solstice Oval Moissanite Solitaire Ring",
+      subCategoryId: subCategories.SOLITAIRE_RINGS.id,
+      price: 2650.0,
+      regularPrice: 3200.0,
+      costPrice: 1500.0,
+      quantity: 18,
+      images: [
+        "https://res.cloudinary.com/cedieds4/image/upload/v1795807644/aurelle/demo/pr9ingy8amjaylbjjndq.jpg",
+      ],
+      description:
+        "<p>Signature 2-carat equivalent oval-cut champagne moissanite set in a sleek 4-prong cathedral gallery with waterproof <strong>18K gold vermeil</strong> band.</p>",
+    },
+    {
+      slug: "aurelle-trio-baguette-stack-rings",
+      sku: "AUR-RNG-002",
+      productName: "Aurelle Trio Baguette Stackable Rings",
+      subCategoryId: subCategories.STACK_RINGS.id,
+      price: 1750.0,
+      regularPrice: 2100.0,
+      costPrice: 980.0,
+      quantity: 30,
+      images: [
+        "https://res.cloudinary.com/cedieds4/image/upload/v1795807651/aurelle/demo/ijzsj16wrqqwdnj6hgiv.jpg",
+      ],
+      description:
+        "<p>A versatile three-ring curated set featuring bezel-set baguette stones and sleek knife-edge bands that stack harmoniously or shine individually.</p>",
+    },
+    {
+      slug: "aurelle-hinge-bangle-tennis-duo",
+      sku: "AUR-BRC-001",
+      productName: "Luxe Hinge Bangle & Tennis Bracelet Duo",
+      subCategoryId: subCategories.BANGLES_ANKLETS.id,
+      price: 2850.0,
+      regularPrice: 3450.0,
+      costPrice: 1650.0,
+      quantity: 22,
+      images: [
+        "https://res.cloudinary.com/cedieds4/image/upload/v1795807656/aurelle/demo/kibq16ohiahypjnnkv5f.jpg",
+      ],
+      description:
+        "<p>Designed to stack effortlessly—paired 18K gold oval hinge cuff bangle alongside a high-sparkle micro-pavé crystal tennis bracelet.</p>",
+    },
+    {
+      slug: "aurelle-clover-motif-bracelet",
+      sku: "AUR-BRC-002",
+      productName: "Vier Clover 24K Gold Chain Bracelet",
+      subCategoryId: subCategories.BANGLES_ANKLETS.id,
+      price: 1550.0,
+      regularPrice: 1900.0,
+      costPrice: 890.0,
+      quantity: 40,
+      images: [
+        "https://res.cloudinary.com/cedieds4/image/upload/v1795807661/aurelle/demo/swbp5fj424fyo9ok2stj.jpg",
+      ],
+      description:
+        "<p>Lucky four-petal clover stations linked along an adjustable 24K gold-plated trace chain. Tarnish-free PVD vacuum finish.</p>",
+    },
+    {
+      slug: "aurelle-pearl-drop-charm-anklet",
+      sku: "AUR-ANK-001",
+      productName: "Riviera Pearl-Drop Layered Gold Anklet",
+      subCategoryId: subCategories.BANGLES_ANKLETS.id,
+      price: 1150.0,
+      regularPrice: 1450.0,
+      costPrice: 620.0,
+      quantity: 36,
+      images: [
+        "https://res.cloudinary.com/cedieds4/image/upload/v1795807686/aurelle/demo/nnpsbkt0rdftynqarf2u.jpg",
+      ],
+      description:
+        "<p>Dual-strand dainty 18K gold box & satellite chain anklet dotted with genuine mother-of-pearl drops—water-safe for vacations and daily styling.</p>",
+    },
+    {
+      slug: "aurelle-royal-polki-bridal-set",
+      sku: "AUR-BRD-001",
+      productName: "Maharani Polki Pearl Tikka & Chandbali Set",
+      subCategoryId: subCategories.KUNDAN_POLKI.id,
+      price: 5900.0,
+      regularPrice: 6850.0,
+      costPrice: 3600.0,
+      quantity: 12,
+      images: [
+        "https://res.cloudinary.com/cedieds4/image/upload/v1795807673/aurelle/demo/a9a1a5za7j5iyxrkasyk.jpg",
+        "https://res.cloudinary.com/cedieds4/image/upload/v1795807715/aurelle/demo/yrd7a6nsxlrulhzigvgy.jpg",
+      ],
+      description:
+        "<p>Artisanal bridal Polki kundan chandbali earrings and matching maang tikka embellished with clusters of seed pearls and 24K heirloom antique gold plating.</p>",
+    },
+    {
+      slug: "aurelle-lumiere-pearl-bridal-suite",
+      sku: "AUR-BRD-002",
+      productName: "Lumière 4-Piece Pearl Bridal Jewellery Suite",
+      subCategoryId: subCategories.KUNDAN_POLKI.id,
+      price: 4650.0,
+      regularPrice: 5400.0,
+      costPrice: 2800.0,
+      quantity: 15,
+      images: [
+        "https://res.cloudinary.com/cedieds4/image/upload/v1795807745/aurelle/demo/syemj7c6ccgwugif6e2k.jpg",
+        "https://res.cloudinary.com/cedieds4/image/upload/v1795807748/aurelle/demo/dywkwdfrvzfnop32n8rr.jpg",
+      ],
+      description:
+        "<p>Complete luxury pearl suite featuring a sculpted necklace, matching earrings, cuff bracelet, and solitaire ring—crafted for nikah, reception, and luxury gifting.</p>",
+    },
+    {
+      slug: "aurelle-heritage-gemstone-suite",
+      sku: "AUR-BRD-003",
+      productName: "Noor Heritage Gemstone & Pearl Necklace Set",
+      subCategoryId: subCategories.KUNDAN_POLKI.id,
+      price: 6450.0,
+      regularPrice: 7500.0,
+      costPrice: 3900.0,
+      quantity: 10,
+      images: [
+        "https://res.cloudinary.com/cedieds4/image/upload/v1795807746/aurelle/demo/jbpfdnde23zwkaxlw3xw.jpg",
+      ],
+      description:
+        "<p>Opulent royal heritage collar necklace and matching chandelier drops adorned with hand-set cabochon stones and pearl tassels.</p>",
+    },
+  ];
+
+  const seededProducts = {};
+  for (const item of productSpecs) {
+    seededProducts[item.slug] = await prisma.product.upsert({
+      where: { slug: item.slug },
+      update: {
+        sku: item.sku,
+        productName: item.productName,
+        subCategoryId: item.subCategoryId,
+        brandId: brand.id,
+        unitId: unit.id,
+        warrantyId: warranty.id,
+        variantAttributesId: variantAttr.id,
+        price: item.price,
+        regularPrice: item.regularPrice,
+        costPrice: item.costPrice,
+        quantity: item.quantity,
+        images: item.images,
+        description: item.description,
+        status: true,
+        stockStatus: "IN_STOCK",
+        insideDhakaDeliveryCharge: 80.0,
+        outsideDhakaDeliveryCharge: 150.0,
+      },
+      create: {
+        slug: item.slug,
+        sku: item.sku,
+        productName: item.productName,
+        sellingType: "Retail",
+        subCategoryId: item.subCategoryId,
+        brandId: brand.id,
+        unitId: unit.id,
+        warrantyId: warranty.id,
+        variantAttributesId: variantAttr.id,
+        price: item.price,
+        regularPrice: item.regularPrice,
+        costPrice: item.costPrice,
+        quantity: item.quantity,
+        stockStatus: "IN_STOCK",
+        images: item.images,
+        description: item.description,
+        taxType: "VAT",
+        tax: 0,
+        status: true,
+        insideDhakaDeliveryCharge: 80.0,
+        outsideDhakaDeliveryCharge: 150.0,
+      },
+    });
+  }
+
+  // ---------- COLLECTIONS & COLLECTION PRODUCTS ----------
+  const collectionSpecs = [
+    {
+      name: "Signature Gold Edit",
+      slug: "signature-gold-edit",
+      priority: 1,
+      productSlugs: [
+        "aurelle-signature-gold-necklace",
+        "aurelle-champagne-zircon-pendant",
+        "aurelle-sculptural-twisted-hoops",
+        "aurelle-hinge-bangle-tennis-duo",
+        "aurelle-clover-motif-bracelet",
+      ],
+    },
+    {
+      name: "Bridal & Festive Royale",
+      slug: "bridal-festive-royale",
+      priority: 2,
+      productSlugs: [
+        "aurelle-royal-polki-bridal-set",
+        "aurelle-lumiere-pearl-bridal-suite",
+        "aurelle-heritage-gemstone-suite",
+        "aurelle-baroque-pearl-choker",
+      ],
+    },
+    {
+      name: "Everyday Pearl & Solitaire",
+      slug: "everyday-pearl-solitaire",
+      priority: 3,
+      productSlugs: [
+        "aurelle-pearl-crystal-drop-studs",
+        "aurelle-champagne-moissanite-ring",
+        "aurelle-trio-baguette-stack-rings",
+        "aurelle-pearl-drop-charm-anklet",
+      ],
+    },
+  ];
+
+  for (const colSpec of collectionSpecs) {
+    const col = await prisma.collection.upsert({
+      where: { slug: colSpec.slug },
+      update: {
+        name: colSpec.name,
+        status: true,
+        priority: colSpec.priority,
+      },
+      create: {
+        name: colSpec.name,
+        slug: colSpec.slug,
+        status: true,
+        priority: colSpec.priority,
+      },
+    });
+
+    for (const pSlug of colSpec.productSlugs) {
+      const prod = seededProducts[pSlug];
+      if (prod) {
+        await prisma.productCollection.upsert({
+          where: {
+            productId_collectionId: {
+              productId: prod.id,
+              collectionId: col.id,
+            },
+          },
+          update: {},
+          create: {
+            productId: prod.id,
+            collectionId: col.id,
+          },
+        });
+      }
+    }
+  }
+
+  // ---------- BENTO IMAGE GALLERY (5 Cards) ----------
+  const bentoCount = await prisma.bentoImageCard.count();
+  if (bentoCount === 0) {
+    await prisma.bentoImageCard.createMany({
+      data: [
+        {
+          title: "Signature Gold Collectibles",
+          sub_title: "Handcrafted 18K & 24K gold-plated pieces for timeless radiance",
+          image: "https://res.cloudinary.com/cedieds4/image/upload/v1795807702/aurelle/demo/yspy9d7lvcwxubcchgxt.jpg",
+          link: "/collections/signature-gold-edit",
+          category: "SIGNATURE EDIT",
+          priority: 1,
+        },
+        {
+          title: "Royal Bridal & Polki Sets",
+          sub_title: "Heirloom-inspired Kundan & pearl sets crafted for weddings",
+          image: "https://res.cloudinary.com/cedieds4/image/upload/v1795807715/aurelle/demo/yrd7a6nsxlrulhzigvgy.jpg",
+          link: "/collections/bridal-festive-royale",
+          category: "BRIDAL ATELIER",
+          priority: 2,
+        },
+        {
+          title: "Luminous Freshwater Pearls",
+          sub_title: "Delicate pearl chokers and ethereal drop earrings",
+          image: "https://res.cloudinary.com/cedieds4/image/upload/v1795807747/aurelle/demo/cntrkt7uehojsvdus6vi.jpg",
+          link: "/collections/everyday-pearl-solitaire",
+          category: "PEARL ALLURE",
+          priority: 3,
+        },
+        {
+          title: "Stackable Bangles & Rings",
+          sub_title: "Effortless layering bracelets and solitaire accents",
+          image: "https://res.cloudinary.com/cedieds4/image/upload/v1795807656/aurelle/demo/kibq16ohiahypjnnkv5f.jpg",
+          link: "/product?category=Bracelets%20%26%20Anklets",
+          category: "DAILY LUXE",
+          priority: 4,
+        },
+        {
+          title: "Luxury Gift Suites",
+          sub_title: "Presented in keepsake boxes ready for gifting",
+          image: "https://res.cloudinary.com/cedieds4/image/upload/v1795807748/aurelle/demo/dywkwdfrvzfnop32n8rr.jpg",
+          link: "/collections/bridal-festive-royale",
+          category: "GIFTING",
+          priority: 5,
+        },
+      ],
+    });
+  }
+
+  // ---------- MID BANNERS (2 Banners) ----------
+  const midBannerCount = await prisma.midBanner.count();
+  if (midBannerCount === 0) {
+    await prisma.midBanner.createMany({
+      data: [
+        {
+          category: "EVERYDAY RADIANCE",
+          title: "Tarnish-Resistant 18K Gold Vermeil",
+          sub_title: "Water-friendly necklaces, sculptural hoops & stackable rings built for effortless daily wear.",
+          image: "https://res.cloudinary.com/cedieds4/image/upload/v1795807702/aurelle/demo/yspy9d7lvcwxubcchgxt.jpg",
+          link: "/collections/signature-gold-edit",
+        },
+        {
+          category: "BRIDAL & FESTIVE EDIT",
+          title: "Timeless Bridal Craftsmanship",
+          sub_title: "Discover handcrafted Kundan, Polki & freshwater pearl suites finished in radiant 24K gold plating.",
+          image: "https://res.cloudinary.com/cedieds4/image/upload/v1795807749/aurelle/demo/p9pnyhrbhg0nhaweu9hk.jpg",
+          link: "/collections/bridal-festive-royale",
+        },
+      ],
+    });
+  }
 
   // ---------- CUSTOMER ----------
   const customer = await prisma.customer.upsert({
@@ -610,11 +1073,13 @@ async function main() {
   console.log("✅ Seed completed successfully for Aurelle Jewellery.");
   console.table({
     AdminUser: adminUser.email,
-    MainCategory: mainCategory.name,
-    Category: category.name,
-    SubCategory: subCategory.name,
-    Brand: brand.name,
-    Product: product.productName,
+    MainCategories: 2,
+    Categories: Object.keys(categories).length,
+    SubCategories: Object.keys(subCategories).length,
+    Products: Object.keys(seededProducts).length,
+    Collections: collectionSpecs.length,
+    BentoCards: await prisma.bentoImageCard.count(),
+    MidBanners: await prisma.midBanner.count(),
     Customer: customer.fullName,
   });
 }
