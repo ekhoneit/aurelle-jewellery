@@ -17,7 +17,15 @@ const DEFAULT_SETTINGS = {
   duplicateOrderMessage: "আপনি সম্প্রতি একটি অর্ডার করেছেন। আমাদের টিম সেটি প্রসেস করছে। অর্ডারে কোনো পরিবর্তন করতে চাইলে অনুগ্রহ করে আমাদের সাথে যোগাযোগ করুন।",
   gtmId: "",
   pixelId: "",
-  pixelTestEventCode: ""
+  pixelTestEventCode: "",
+  insideDhakaDeliveryCharge: 80,
+  outsideDhakaDeliveryCharge: 150
+};
+
+// a delivery charge must be a non-negative number; anything else keeps the default
+const toCharge = (value, fallback) => {
+  const n = parseFloat(value);
+  return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : fallback;
 };
 
 // Get Store Settings (Public for Storefront and Admin)
@@ -57,7 +65,9 @@ const updateStoreSettings = async (req, res) => {
       duplicateOrderMessage,
       gtmId,
       pixelId,
-      pixelTestEventCode
+      pixelTestEventCode,
+      insideDhakaDeliveryCharge,
+      outsideDhakaDeliveryCharge
     } = req.body;
 
     const dataToUpdate = {};
@@ -74,6 +84,8 @@ const updateStoreSettings = async (req, res) => {
     if (secondaryColor !== undefined) dataToUpdate.secondaryColor = secondaryColor || '#2D2216';
     if (checkDuplicateOrder !== undefined) dataToUpdate.checkDuplicateOrder = Boolean(checkDuplicateOrder);
     if (duplicateOrderWindowHours !== undefined) dataToUpdate.duplicateOrderWindowHours = Math.max(1, parseInt(duplicateOrderWindowHours) || 24);
+    if (insideDhakaDeliveryCharge !== undefined) dataToUpdate.insideDhakaDeliveryCharge = toCharge(insideDhakaDeliveryCharge, DEFAULT_SETTINGS.insideDhakaDeliveryCharge);
+    if (outsideDhakaDeliveryCharge !== undefined) dataToUpdate.outsideDhakaDeliveryCharge = toCharge(outsideDhakaDeliveryCharge, DEFAULT_SETTINGS.outsideDhakaDeliveryCharge);
     if (duplicateOrderMessage !== undefined) dataToUpdate.duplicateOrderMessage = duplicateOrderMessage?.trim() || null;
 
     const updated = await prisma.storeSetting.upsert({

@@ -245,6 +245,7 @@ const NAVIGATION_ITEMS = [
     subItems: [
       { name: "My Account", href: "/settings", icon: Settings },
       { name: "Branding & Colors", href: "/branding-settings", icon: Palette },
+      { name: "Delivery Charge", href: "/delivery-charge", icon: Truck },
       { name: "Duplicate Orders", href: "/duplicate-order-settings", icon: CopyCheck },
     ]
   },

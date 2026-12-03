@@ -1377,6 +1377,11 @@ model StoreSetting {
   pixelId                     String?  @default("")
   pixelTestEventCode          String?  @default("")
 
+  // Default delivery charges: used at checkout when the cart has more than one
+  // product, or the product has no delivery charge of its own
+  insideDhakaDeliveryCharge   Decimal  @default(80) @db.Decimal(10, 2)
+  outsideDhakaDeliveryCharge  Decimal  @default(150) @db.Decimal(10, 2)
+
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
