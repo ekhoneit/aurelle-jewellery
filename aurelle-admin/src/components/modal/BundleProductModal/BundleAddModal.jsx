@@ -576,7 +576,7 @@ const BundleAddModal = ({ isOpen, onClose, onSuccess }) => {
                                                 ? 'border-red-300 focus:border-red-500 focus:ring-red-100'
                                                 : 'border-gray-200 focus:border-amber-500 focus:ring-amber-100'
                                                 }`}
-                                            placeholder="e.g., Summer Electronics Bundle"
+                                            placeholder="e.g., Festive Jewellery Bundle"
                                         />
                                         {errors.name && (
                                             <p className="text-sm text-red-600 mt-1 flex items-center gap-1">
@@ -598,7 +598,7 @@ const BundleAddModal = ({ isOpen, onClose, onSuccess }) => {
                                                 ? 'border-red-300 focus:border-red-500 focus:ring-red-100'
                                                 : 'border-gray-200 focus:border-amber-500 focus:ring-amber-100'
                                                 }`}
-                                            placeholder="summer-electronics-bundle"
+                                            placeholder="festive-jewellery-bundle"
                                         />
                                         {errors.slug && (
                                             <p className="text-sm text-red-600 mt-1 flex items-center gap-1">

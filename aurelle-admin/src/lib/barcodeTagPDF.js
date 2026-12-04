@@ -17,7 +17,7 @@ export const LABEL_SIZES = {
         width: 40,
         height: 25,
         orientation: "landscape",
-        description: "Compact tag for cosmetics, accessories & small retail items"
+        description: "Compact tag for jewellery, accessories & small retail items"
     },
     "50x20": {
         id: "50x20",

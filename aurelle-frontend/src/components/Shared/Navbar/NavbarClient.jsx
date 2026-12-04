@@ -456,43 +456,43 @@ export default function NavbarClient({
                       href="/product"
                       className="whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-all duration-150 shrink-0"
                     >
-                      Electronics & Gadget
+                      Necklaces
                     </Link>
                     <Link
                       href="/product"
                       className="whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-all duration-150 shrink-0"
                     >
-                      Fashion
+                      Jewellery Sets
                     </Link>
                     <Link
                       href="/product"
                       className="whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-all duration-150 shrink-0"
                     >
-                      Appliances
+                      Pendants
                     </Link>
                     <Link
                       href="/product"
                       className="whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-all duration-150 shrink-0"
                     >
-                      Mobiles & Tablets
+                      Payel & Bangles
                     </Link>
                     <Link
                       href="/product"
                       className="whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-all duration-150 shrink-0"
                     >
-                      Kitchen & Dining
+                      Earrings
                     </Link>
                     <Link
                       href="/product"
                       className="whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-all duration-150 shrink-0"
                     >
-                      Travel Accessories
+                      Rings
                     </Link>
                     <Link
                       href="/product"
                       className="whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-all duration-150 shrink-0"
                     >
-                      Bags & Luggage
+                      Gift Combos
                     </Link>
                     <Link
                       href="/product"

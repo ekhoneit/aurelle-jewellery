@@ -236,7 +236,7 @@ exports.createLandingPage = async (req, res) => {
                 urgencyText: urgencyText || "অফারটি সীমিত সময়ের জন্য! এখনই অর্ডার করুন",
                 fakeOrderCounter: fakeOrderCounter ? parseInt(fakeOrderCounter) : 120,
                 themeColor: themeColor || "#D48B80",
-                template: template || "korean_beauty",
+                template: template || "jewellery",
                 relatedProductIds: Array.isArray(relatedProductIds) ? relatedProductIds : [],
                 isPublished: isPublished !== undefined ? Boolean(isPublished) : true
             },

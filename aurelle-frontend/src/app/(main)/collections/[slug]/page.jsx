@@ -58,7 +58,7 @@ export default async function SingleCollectionPage({ params }) {
                     <div>
                         <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#FAF7F2] border border-[#EDE5DC] text-[10px] font-bold text-[#2D2216] uppercase tracking-wider mb-2">
                             <Sparkles size={11} className="text-[#2D2216]" />
-                            <span>CURATED K-BEAUTY EDIT</span>
+                            <span>CURATED JEWELLERY EDIT</span>
                         </div>
                         <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                             {collection.name}

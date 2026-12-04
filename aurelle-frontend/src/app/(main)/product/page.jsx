@@ -3,7 +3,7 @@ import { apiClient } from "@/lib/apiClient";
 
 export const metadata = {
     title: "All Products - Aurelle Jewellery",
-    description: "Browse the full collection of authentic premium products at unbeatable prices on Aurelle Jewellery.",
+    description: "Browse the full collection of gold-plated necklaces, jewellery sets, pendants & payel at the best prices on Aurelle Jewellery.",
 };
 
 export default async function ProductPage({ searchParams }) {

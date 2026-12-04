@@ -73,7 +73,7 @@ export default function BentoGallerySection({ bentoCards: initialBentoCards = []
                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
                             <div className="absolute bottom-0 inset-x-0 p-5 sm:p-7 text-white z-10 flex flex-col justify-end">
                                 <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-primary text-white w-fit mb-2">
-                                    {activeCards[0].category || "Routine"}
+                                    {activeCards[0].category || "Collection"}
                                 </span>
                                 <h3 className="text-base sm:text-xl font-bold text-white drop-shadow-sm group-hover:text-[#F7D8CE] transition-colors">
                                     {activeCards[0].title}

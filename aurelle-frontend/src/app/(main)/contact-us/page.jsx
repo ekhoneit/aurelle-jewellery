@@ -172,10 +172,10 @@ export default function ContactUsPage() {
                         <div className="p-5 sm:p-6 bg-gradient-to-br from-[#2D2216] to-[#1C140C] text-white rounded-3xl shadow-lg border border-white/10">
                             <div className="flex items-center gap-3 mb-3">
                                 <ShieldCheck size={20} className="text-[#9C712B]" />
-                                <h4 className="text-sm font-bold">100% Authentic Korean Care</h4>
+                                <h4 className="text-sm font-bold">Quality Checked Jewellery</h4>
                             </div>
                             <p className="text-xs text-[#E5D7D0] leading-relaxed">
-                                Every single skincare bottle is directly imported from authentic Korean suppliers with genuine batch codes.
+                                Every Aurelle Jewellery piece is quality checked and carefully packed before it is shipped to you.
                             </p>
                             <div className="mt-4 pt-3 border-t border-white/10 flex items-center gap-2 text-xs text-[#E5D7D0]">
                                 <Clock size={14} className="text-[#2D2216]" />
@@ -272,7 +272,7 @@ export default function ContactUsPage() {
                                             className="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none text-xs sm:text-sm transition-all bg-white"
                                         >
                                             <option value="General Inquiry">General Inquiry</option>
-                                            <option value="Product Authenticity">Product Authenticity / Routine Advice</option>
+                                            <option value="Product Authenticity">Product Information / Styling Advice</option>
                                             <option value="Order Tracking">Order Status / Delivery</option>
                                             <option value="Wholesale / Bulk">Wholesale / Corporate Inquiry</option>
                                         </select>

@@ -343,12 +343,12 @@ export const BentoImageGallery = () => {
                                         ))
                                     ) : (
                                         <>
-                                            <option value="Toner & Essence">Toner & Essence</option>
-                                            <option value="Serums & Ampoules">Serums & Ampoules</option>
-                                            <option value="Moisturizers & Creams">Moisturizers & Creams</option>
-                                            <option value="Scalp Care & Tonics">Scalp Care & Tonics</option>
-                                            <option value="Hair Essences & Oils">Hair Essences & Oils</option>
-                                            <option value="Cleansers">Cleansers</option>
+                                            <option value="Necklaces">Necklaces</option>
+                                            <option value="Jewellery Sets">Jewellery Sets</option>
+                                            <option value="Pendants">Pendants</option>
+                                            <option value="Payel & Bangles">Payel & Bangles</option>
+                                            <option value="Earrings & Rings">Earrings & Rings</option>
+                                            <option value="Gift Combos">Gift Combos</option>
                                         </>
                                     )}
                                     <option value="custom">+ Custom Category</option>

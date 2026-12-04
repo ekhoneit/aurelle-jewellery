@@ -78,13 +78,13 @@ export default function NewArrivalSection({ products = [] }) {
                     <div className="min-w-0 flex-1">
                         <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-primary uppercase tracking-wider mb-1">
                             <Sparkles size={13} className="text-primary animate-pulse" />
-                            <span>JUST DROPPED IN KOREA</span>
+                            <span>JUST ARRIVED</span>
                         </div>
                         <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                             New Arrivals
                         </h2>
                         <p className="text-xs text-slate-500 mt-0.5">
-                            Discover freshly landed authentic skincare & cosmetics from Seoul.
+                            Discover the latest gold-plated necklaces, jewellery sets & payel from Aurelle Jewellery.
                         </p>
                     </div>
 

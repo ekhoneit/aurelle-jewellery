@@ -230,7 +230,7 @@ export default async function HomePage() {
           <CategoryProductsSection
             categoryName={category.name}
             title={category.name}
-            subtitle="EXPLORE ROUTINE"
+            subtitle="EXPLORE COLLECTION"
             products={products}
           />
           {/* If there is a second mid banner, place it between category showcases */}

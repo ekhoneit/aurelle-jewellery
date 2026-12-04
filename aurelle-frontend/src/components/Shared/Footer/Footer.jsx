@@ -73,8 +73,8 @@ export default async function Footer() {
     },
     {
       icon: CheckCircle2,
-      title: "Authenticity",
-      desc: "Our products are genuine and guaranteed to be 100% authentic",
+      title: "Quality Checked",
+      desc: "Every jewellery piece is checked and carefully packed before delivery",
     },
     {
       icon: Gift,
@@ -168,7 +168,7 @@ export default async function Footer() {
 
             {/* Sub-headline */}
             <h3 className="text-xl md:text-2xl font-medium text-white tracking-wide">
-              Authentic Online Shopping in Bangladesh
+              Trusted Jewellery Shopping in Bangladesh
             </h3>
 
             {/* Description */}

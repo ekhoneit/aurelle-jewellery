@@ -17,10 +17,10 @@ import Image from "next/image";
 const AVAILABLE_CATEGORIES = [
     { label: "Home Mid Section 1 (Featured Promotion)", value: "home-mid-1" },
     { label: "Home Mid Section 2 (Secondary Promotion)", value: "home-mid-2" },
-    { label: "Toner & Essence Showcase", value: "toner-essence" },
-    { label: "Serums & Ampoules Showcase", value: "serums-ampoules" },
-    { label: "Moisturizers & Creams Showcase", value: "moisturizers-creams" },
-    { label: "Sunscreens & UV Care Showcase", value: "sunscreens-uv" },
+    { label: "Necklaces Showcase", value: "necklaces" },
+    { label: "Jewellery Sets Showcase", value: "jewellery-sets" },
+    { label: "Pendants Showcase", value: "pendants" },
+    { label: "Payel & Bangles Showcase", value: "payel-bangles" },
     { label: "General Promo Banner", value: "general" }
 ];
 

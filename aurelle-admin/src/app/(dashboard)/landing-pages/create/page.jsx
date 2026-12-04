@@ -132,7 +132,7 @@ export default function CreateLandingPage() {
   const [orderBumpPrice, setOrderBumpPrice] = useState("");
 
   // Template Theme Selector
-  const [selectedTemplate, setSelectedTemplate] = useState("korean_beauty");
+  const [selectedTemplate, setSelectedTemplate] = useState("jewellery");
 
   // Related Products (Optional Section)
   const [enableRelatedProducts, setEnableRelatedProducts] = useState(false);

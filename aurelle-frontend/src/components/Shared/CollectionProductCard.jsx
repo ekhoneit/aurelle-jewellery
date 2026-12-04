@@ -139,7 +139,7 @@ export default function CollectionProductCard({ product, collectionName = "", on
             <div className="pt-3 flex flex-col flex-1 justify-between">
                 <div>
                     <span className="text-[10px] font-semibold text-[#2D2216] uppercase tracking-wider block mb-0.5">
-                        {product.subCategory?.category?.name || "K-Beauty Essential"}
+                        {product.subCategory?.category?.name || "Aurelle Jewellery"}
                     </span>
                     <Link
                         href={`/product/${product.slug || product.id}`}
