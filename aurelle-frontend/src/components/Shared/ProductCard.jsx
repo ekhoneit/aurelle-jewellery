@@ -15,6 +15,8 @@ export default function ProductCard({ product, onOpenQuickView }) {
     const router = useRouter();
     const { addToCart, setBuyNowItem } = useCart();
     const { isInWishlist, addToWishlist, removeFromWishlist } = useWishlist();
+    // Hover image is fetched only after the pointer enters the card, so phones never download it
+    const [hoverReady, setHoverReady] = useState(false);
 
     if (!product) return null;
 
@@ -268,7 +270,7 @@ export default function ProductCard({ product, onOpenQuickView }) {
     };
 
     return (
-        <div className="group bg-white rounded-2xl border border-slate-200/80 hover:border-slate-300 hover:shadow-lg transition-all duration-300 flex flex-col h-full overflow-hidden relative">
+        <div onMouseEnter={() => setHoverReady(true)} className="group bg-white rounded-2xl border border-slate-200/80 hover:border-slate-300 hover:shadow-lg transition-all duration-300 flex flex-col h-full overflow-hidden relative">
             {/* 1. Top Image Container (NO PADDING as requested) */}
             <div className="relative w-full aspect-square bg-[#F8F9FA] overflow-hidden">
                 <Link href={`/product/${product.slug || product.id}`} className="block w-full h-full relative">
@@ -278,9 +280,9 @@ export default function ProductCard({ product, onOpenQuickView }) {
                         fill
                         loader={loaderFor(displayImage)}
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                        className={`object-cover transition-transform duration-500 group-hover:scale-105 ${hoverImage ? "group-hover:opacity-0" : ""}`}
+                        className={`object-cover transition-transform duration-500 group-hover:scale-105 ${hoverImage && hoverReady ? "group-hover:opacity-0" : ""}`}
                     />
-                    {hoverImage && (
+                    {hoverImage && hoverReady && (
                         <Image
                             src={hoverImage}
                             alt={product.productName || "Product"}

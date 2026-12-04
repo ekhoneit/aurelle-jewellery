@@ -165,6 +165,10 @@ export default async function RootLayout({ children }) {
 
   return (
     <html lang="en" className={`${jakarta.variable} ${hind.variable}`}>
+      <head>
+        {/* Product/banner photos come from Cloudinary: open the connection early */}
+        <link rel="preconnect" href="https://res.cloudinary.com" />
+      </head>
       <body
         className="antialiased min-h-screen flex flex-col bg-white text-slate-800"
       >
