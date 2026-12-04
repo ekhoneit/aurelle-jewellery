@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { loaderFor } from "@/lib/imageLoader";
+import useDeferredImage from "@/hooks/useDeferredImage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Heart, ShoppingCart, Eye, ShoppingBag } from "lucide-react";
@@ -17,6 +18,8 @@ export default function ProductCard({ product, onOpenQuickView }) {
     const { isInWishlist, addToWishlist, removeFromWishlist } = useWishlist();
     // Hover image is fetched only after the pointer enters the card, so phones never download it
     const [hoverReady, setHoverReady] = useState(false);
+    // Card photo waits until the card is near the screen or the page is idle (banner paints first)
+    const [imageBoxRef, nearViewport] = useDeferredImage();
 
     if (!product) return null;
 
@@ -272,8 +275,9 @@ export default function ProductCard({ product, onOpenQuickView }) {
     return (
         <div onMouseEnter={() => setHoverReady(true)} className="group bg-white rounded-2xl border border-slate-200/80 hover:border-slate-300 hover:shadow-lg transition-all duration-300 flex flex-col h-full overflow-hidden relative">
             {/* 1. Top Image Container (NO PADDING as requested) */}
-            <div className="relative w-full aspect-square bg-[#F8F9FA] overflow-hidden">
+            <div ref={imageBoxRef} className="relative w-full aspect-square bg-[#F8F9FA] overflow-hidden">
                 <Link href={`/product/${product.slug || product.id}`} className="block w-full h-full relative">
+                    {nearViewport && (
                     <Image
                         src={displayImage}
                         alt={product.productName || "Product"}
@@ -282,7 +286,8 @@ export default function ProductCard({ product, onOpenQuickView }) {
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                         className={`object-cover transition-transform duration-500 group-hover:scale-105 ${hoverImage && hoverReady ? "group-hover:opacity-0" : ""}`}
                     />
-                    {hoverImage && hoverReady && (
+                    )}
+                    {hoverImage && hoverReady && nearViewport && (
                         <Image
                             src={hoverImage}
                             alt={product.productName || "Product"}
