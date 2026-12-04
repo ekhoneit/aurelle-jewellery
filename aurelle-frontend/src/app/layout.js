@@ -2,6 +2,7 @@ import "./globals.css";
 import { Toaster } from "react-hot-toast";
 
 import Script from "next/script";
+import { Plus_Jakarta_Sans, Hind_Siliguri } from "next/font/google";
 import PageTracker from "@/components/Analytics/PageTracker";
 import { CartDrawerProvider } from "@/context/CartDrawerContext";
 import FloatingCart from "@/components/Cart/FloatingCart";
@@ -10,6 +11,16 @@ import FloatingCart from "@/components/Cart/FloatingCart";
 import PromotionalPopup from "@/components/Shared/PromotionalPopup";
 import ThemeColorInjector from "@/components/Shared/ThemeColorInjector";
 import ScrollToTop from "@/components/Shared/ScrollToTop";
+
+// Self-hosted by next/font: no render-blocking Google Fonts request, no layout shift on swap.
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--nf-jakarta", display: "swap" });
+const hind = Hind_Siliguri({
+  subsets: ["bengali", "latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--nf-hind",
+  display: "swap",
+  preload: false,
+});
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
@@ -153,19 +164,7 @@ export default async function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${jakarta.variable} ${hind.variable}`}>
       <body
         className="antialiased min-h-screen flex flex-col bg-white text-slate-800"
       >

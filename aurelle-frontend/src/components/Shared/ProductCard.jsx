@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { loaderFor } from "@/lib/imageLoader";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Heart, ShoppingCart, Eye, ShoppingBag } from "lucide-react";
@@ -275,6 +276,7 @@ export default function ProductCard({ product, onOpenQuickView }) {
                         src={displayImage}
                         alt={product.productName || "Product"}
                         fill
+                        loader={loaderFor(displayImage)}
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                         className={`object-cover transition-transform duration-500 group-hover:scale-105 ${hoverImage ? "group-hover:opacity-0" : ""}`}
                     />
@@ -283,6 +285,7 @@ export default function ProductCard({ product, onOpenQuickView }) {
                             src={hoverImage}
                             alt={product.productName || "Product"}
                             fill
+                            loader={loaderFor(hoverImage)}
                             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                             className="object-cover absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105"
                         />

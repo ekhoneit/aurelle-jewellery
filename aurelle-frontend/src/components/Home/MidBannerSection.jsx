@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { loaderFor } from "@/lib/imageLoader";
 import { ArrowRight, Sparkles } from "lucide-react";
 import Container from "@/components/Shared/Container";
 import { motion } from "framer-motion";
@@ -23,8 +24,7 @@ export default function MidBannerSection({ banner }) {
                             src={banner.image}
                             alt={banner.title || "Aurelle Jewellery Banner"}
                             fill
-                            unoptimized
-                            priority
+                            loader={loaderFor(banner.image)}
                             className="object-cover object-center group-hover:scale-102 transition-transform duration-700"
                             sizes="(max-width: 1280px) 100vw, 1280px"
                         />
@@ -44,8 +44,7 @@ export default function MidBannerSection({ banner }) {
                             src={banner.image}
                             alt={banner.title || "Aurelle Jewellery Mid Banner"}
                             fill
-                            unoptimized
-                            priority
+                            loader={loaderFor(banner.image)}
                             className="object-cover object-center group-hover:scale-102 transition-transform duration-700"
                             sizes="(max-width: 1280px) 100vw, 1280px"
                         />
