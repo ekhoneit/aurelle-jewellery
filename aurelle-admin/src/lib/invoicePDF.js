@@ -181,7 +181,7 @@ class ClientPDFGenerator {
     const candidates = [
       `${frontendOrigin}/logo`,
       "/logo",
-      "/logo.jpg",
+      "/logo.png",
     ];
     for (const url of candidates) {
       try {

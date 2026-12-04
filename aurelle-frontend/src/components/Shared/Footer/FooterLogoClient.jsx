@@ -17,7 +17,7 @@ export default function FooterLogoClient({ initialSettings = null }) {
         className={`relative transition-all ${
           hasBg
             ? "w-48 sm:w-60 h-16 sm:h-20 bg-white rounded-xl shadow-xs border border-white/20 flex items-center justify-center p-2"
-            : "w-44 sm:w-56 h-12 sm:h-14 bg-transparent flex items-center justify-start"
+            : "w-44 sm:w-56 h-16 sm:h-20 bg-transparent flex items-center justify-start"
         }`}
       >
         <Image

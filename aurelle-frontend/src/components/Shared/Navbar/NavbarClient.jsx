@@ -153,7 +153,7 @@ export default function NavbarClient({
                   className={`relative transition-all ${
                     storeSettings?.navbarLogoBg
                       ? "w-28 sm:w-44 h-8 sm:h-12 bg-white p-1 rounded-lg shadow-2xs border border-slate-100 flex items-center justify-center"
-                      : "w-28 sm:w-48 h-8 sm:h-12 bg-transparent flex items-center justify-start"
+                      : "w-28 sm:w-48 h-10 sm:h-14 bg-transparent flex items-center justify-start"
                   }`}
                 >
                   <Image

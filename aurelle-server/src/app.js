@@ -70,7 +70,7 @@ app.use(express.json());
 app.use(morgan('dev'));
 
 app.get('/logo', (req, res) => {
-    res.sendFile(path.join(__dirname, '../public/logo.jpg'));
+    res.sendFile(path.join(__dirname, '../public/logo.png'));
 });
 
 app.get('/', (req, res) => res.json({ ok: true, message: 'Aurelle Jewellery E-commerce server is running powered by Ahmed Siyan' }));

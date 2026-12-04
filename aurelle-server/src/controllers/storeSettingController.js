@@ -7,7 +7,7 @@ const DEFAULT_SETTINGS = {
   siteTitle: 'Aurelle Jewellery',
   logo: '/logo',
   footerLogo: '/logo',
-  favicon: '/logo',
+  favicon: '/icon.png',
   navbarLogoBg: false,
   footerLogoBg: false,
   primaryColor: '#9C712B',

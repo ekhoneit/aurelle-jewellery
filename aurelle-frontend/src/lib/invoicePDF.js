@@ -235,7 +235,7 @@ class ClientPDFGenerator {
     const candidates = [
       typeof window !== "undefined" ? `${window.location.origin}/logo` : "/logo",
       "/logo",
-      "/logo.jpg",
+      "/logo.png",
     ];
     for (const url of candidates) {
       try {

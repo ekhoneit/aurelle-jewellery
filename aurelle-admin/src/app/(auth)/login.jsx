@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { Eye, EyeOff } from "lucide-react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import brandLogo from "../../../public/logo.jpg";
+import brandLogo from "../../../public/logo.png";
 import Image from "next/image";
 import { login } from "@/lib/auth-helpers";
 import { FaSpinner } from "react-icons/fa";

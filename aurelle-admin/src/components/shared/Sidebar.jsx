@@ -52,7 +52,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useState } from "react";
-import brandLogo from "../../../public/logo.jpg";
+import brandLogo from "../../../public/logo.png";
 import { useStoreSetting } from "@/hooks/useStoreSetting";
 import "./style.css";
 

@@ -4,12 +4,12 @@ import path from "path";
 
 export async function GET() {
   try {
-    const filePath = path.join(process.cwd(), "public", "logo.jpg");
+    const filePath = path.join(process.cwd(), "public", "logo.png");
     const buffer = fs.readFileSync(filePath);
     return new NextResponse(buffer, {
       status: 200,
       headers: {
-        "Content-Type": "image/jpeg",
+        "Content-Type": "image/png",
         "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
       },
     });

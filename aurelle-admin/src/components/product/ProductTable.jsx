@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback, useEffect } from "react";
-import { Search, Edit, Trash2, Plus, RotateCcw, Eye, Package, Loader2, TrendingUp, Sparkles, X, Barcode } from "lucide-react";
+import { Search, Edit, Trash2, Plus, RotateCcw, Eye, Package, Loader2, TrendingUp, Sparkles, X, Barcode, Boxes } from "lucide-react";
 import { toast } from "react-hot-toast";
 import Swal from "sweetalert2";
 import Pagination from "../shared/pagination";
@@ -422,7 +422,7 @@ const ProductTable = () => {
                     'SL No': index + 1,
                     'SKU': product.sku || '',
                     'Product Name': product.productName || '',
-                    'Product Type': isVariant ? 'Variant' : 'Single',
+                    'Product Type': isVariant ? 'Variant' : product.productType === 'combo' ? 'Combo' : 'Single',
                     'Main Category': product.subCategory?.category?.mainCategory?.name || '',
                     'Category': product.subCategory?.category?.name || '',
                     'Sub Category': product.subCategory?.name || '',
@@ -514,7 +514,7 @@ const ProductTable = () => {
                     index + 1,
                     product.sku || '',
                     product.productName || '',
-                    isVariant ? 'Variant' : 'Single',
+                    isVariant ? 'Variant' : product.productType === 'combo' ? 'Combo' : 'Single',
                     categoryHierarchy || '-',
                     product.brand?.name || '',
                     getProductPrice(product).toString(),
@@ -766,6 +766,7 @@ const ProductTable = () => {
                             <option value="all">All Types</option>
                             <option value="single">Single Products</option>
                             <option value="variant">Variant Products</option>
+                            <option value="combo">Combo Products</option>
                         </select>
 
                         {/* Collection Filter */}
@@ -822,7 +823,7 @@ const ProductTable = () => {
                         )}
                         {productTypeFilter !== "all" && (
                             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200">
-                                Type: {productTypeFilter === "single" ? "Single" : "Variant"}
+                                Type: {productTypeFilter === "single" ? "Single" : productTypeFilter === "combo" ? "Combo" : "Variant"}
                                 <button
                                     onClick={() => handleProductTypeFilter("all")}
                                     className="hover:bg-slate-200 hover:text-slate-900 text-slate-400 rounded-full w-4 h-4 inline-flex items-center justify-center transition-colors cursor-pointer"
@@ -1009,11 +1010,16 @@ const ProductTable = () => {
                                                                 {product.sku}
                                                             </span>
                                                         )}
-                                                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium w-fit ${isVariant ? "bg-purple-100 text-purple-800" : "bg-gray-100 text-gray-800"}`}>
+                                                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium w-fit ${isVariant ? "bg-purple-100 text-purple-800" : product.productType === "combo" ? "bg-amber-100 text-amber-800" : "bg-gray-100 text-gray-800"}`}>
                                                             {isVariant ? (
                                                                 <>
                                                                     <Package size={10} className="mr-1" />
                                                                     Variant
+                                                                </>
+                                                            ) : product.productType === "combo" ? (
+                                                                <>
+                                                                    <Boxes size={10} className="mr-1" />
+                                                                    Combo
                                                                 </>
                                                             ) : "Single"}
                                                         </span>

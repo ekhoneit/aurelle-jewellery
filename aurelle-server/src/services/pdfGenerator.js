@@ -13,7 +13,7 @@ const STORE_DOMAIN = (
   "https://aurellejewellery.online"
 ).replace(/\/+$/, "");
 const LOGO_URL = `${STORE_DOMAIN}/logo`;
-const LOCAL_LOGO_PATH = path.join(__dirname, "../../public/logo.jpg");
+const LOCAL_LOGO_PATH = path.join(__dirname, "../../public/logo.png");
 const FALLBACK_LOGO_URL = "https://aurellejewellery.online/logo";
 
 async function resolveStoreContact(passedInfo) {

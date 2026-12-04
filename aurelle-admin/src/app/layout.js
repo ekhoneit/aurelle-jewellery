@@ -3,7 +3,7 @@ import { Toaster } from "react-hot-toast";
 import { PermissionProvider } from "@/context/PermissionProvider";
 
 export async function generateMetadata() {
-  let faviconUrl = "/logo";
+  let faviconUrl = "/icon.png";
   try {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
     const res = await fetch(`${apiUrl}/api/store-settings`, { next: { revalidate: 30 } });

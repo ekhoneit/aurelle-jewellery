@@ -503,10 +503,12 @@ export default function ProductDetailDrawer({
                                     <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold border ${
                                         isVariantProduct
                                             ? 'bg-purple-50 text-purple-700 border-purple-200'
+                                            : activeProduct?.productType === 'combo'
+                                            ? 'bg-amber-50 text-amber-700 border-amber-200'
                                             : 'bg-blue-50 text-blue-700 border-blue-200'
                                     }`}>
                                         {isVariantProduct ? <Layers size={11} /> : <Package size={11} />}
-                                        {isVariantProduct ? 'Variant Product' : 'Single Product'}
+                                        {isVariantProduct ? 'Variant Product' : activeProduct?.productType === 'combo' ? 'Combo Product' : 'Single Product'}
                                     </span>
                                 </div>
                                 <div className="flex items-center gap-2 text-xs text-gray-500 mt-0.5 flex-wrap">
